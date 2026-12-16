@@ -43,6 +43,50 @@
     });
   }
 
+
+  // "Quem cuida de tudo": each icon fills a progress line, then the next one lights up and the picture changes
+  document.querySelectorAll('#quem-cuida').forEach(function (box) {
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ul li'));
+    var imgs = Array.prototype.slice.call(box.querySelectorAll('.qc-img'));
+    if (!lis.length) return;
+    var cur = 0, timer = null;
+    var show = function () {
+      lis.forEach(function (li, i) { li.classList.toggle('on', i === cur); li.classList.toggle('done', i < cur); });
+      imgs.forEach(function (im, i) { im.classList.toggle('on', i === cur); im.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+    };
+    show();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var start = function () { if (!timer) timer = setInterval(function () { cur = (cur + 1) % lis.length; show(); }, 4000); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (list) { list[0].isIntersecting ? start() : stop(); }, { threshold: 0.2 }).observe(box);
+    } else { start(); }
+  });
+
+  // Síndico testimonials: dots switch the quote
+  var QUOTES = [
+    ['Texto de exemplo: aqui entra o depoimento real do síndico.', 'Nome do síndico (exemplo), Residencial Exemplo A'],
+    ['Texto de exemplo 2: aqui entra outro depoimento real de síndico.', 'Nome do síndico (exemplo), Residencial Exemplo B'],
+    ['Texto de exemplo 3: aqui entra mais um depoimento real de síndico.', 'Nome do síndico (exemplo), Residencial Exemplo C']
+  ];
+  document.querySelectorAll('figure').forEach(function (fig) {
+    var dots = Array.prototype.slice.call(fig.querySelectorAll('[data-go]'));
+    if (!dots.length) return;
+    var quote = fig.querySelector('blockquote'), who = fig.querySelector('figcaption');
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var n = Number(dot.getAttribute('data-go'));
+        quote.textContent = QUOTES[n][0]; who.textContent = QUOTES[n][1];
+        dots.forEach(function (d, i) {
+          d.setAttribute('aria-current', String(i === n));
+          var bar = d.firstElementChild;
+          bar.style.width = i === n ? '28px' : '10px';
+          bar.style.background = i === n ? '#0B1F4B' : '#7F8BAA';
+        });
+      });
+    });
+  });
+
   // Proposal form: checks the fields. Sending is not connected yet.
   var rules = {
     nome: function (v) { return v ? '' : 'Informe o seu nome.'; },

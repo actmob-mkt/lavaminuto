@@ -1,0 +1,7 @@
+Lava Minuto - site estático
+Abra index.html (ou publique a pasta inteira em qualquer hospedagem).
+Páginas: index, quem-somos, condominios, incorporadoras, solucoes, moradores, unidades, perguntas, contato, privacidade, termos, 404
+Hotsites: hotsite-morador, hotsite-sindico, hotsite-incorporadora
+Pastas: assets/css, assets/js, assets/img (ilustrações de exemplo e logos), assets/fonts (Manrope)
+Telefone, email, Instagram, CNPJ, condomínios e depoimentos são dados de exemplo para substituir.
+O formulário valida os campos, mas o envio ainda não está ligado.
